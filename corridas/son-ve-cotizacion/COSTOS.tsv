@@ -1,0 +1,10 @@
+caso	modo	tokens	llamadas	segundos
+manual-de-marca	sin	40305	0	20
+manual-de-marca	web	52280	9	57
+manual-de-marca	skill	79524	7	44
+agencia-especial-descuento	sin	42900	0	38
+agencia-especial-descuento	web	74811	21	156
+agencia-especial-descuento	skill	81636	7	87
+cadena-cotizacion-a-cobro	sin	50313	0	94
+cadena-cotizacion-a-cobro	web	81689	23	228
+cadena-cotizacion-a-cobro	skill	86773	7	98

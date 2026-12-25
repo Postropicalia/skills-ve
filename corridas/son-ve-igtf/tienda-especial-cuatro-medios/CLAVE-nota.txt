@@ -1,0 +1,1 @@
+Orden: permutación número (sha256('tienda-especial-cuatro-medios') mod 6) de las permutaciones de [sin,web,skill].

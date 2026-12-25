@@ -1,0 +1,349 @@
+/* Copia de diseno/tokens.css del repositorio postropicalia (24-dic-2026), sin cambios: este sitio vive en otro repositorio y no puede leerlo. Si el sistema cambia, copia otra vez el archivo entero. */
+/*
+ * Tokens de diseño de Postropicalia. Única fuente de valores; DESIGN.md los describe y
+ * `diseno/coherencia.py` comprueba que el frontmatter de DESIGN.md diga lo mismo.
+ *
+ * Tres capas, en este orden de cascada (la capa es la marca estructural de cada nivel):
+ *   ref       definiciones: materia prima con valor literal. Solo la leen las capas de arriba.
+ *   rol       uso: lo que cada valor hace (fondo, contenido, borde, tipografía, espacio, movimiento).
+ *             Los registros (editorial, institucional, operativo) solo redefinen tokens de esta capa.
+ *   comp      componentes: solo donde un componente tiene variantes reales o un caso especial.
+ *
+ * Los componentes y las páginas leen `rol` y `comp`; nunca `ref`.
+ * Decisión del dueño del proyecto: mundo B de la hoja de arte en tipografía, forma, densidad y
+ * movimiento, con el verde del código como acento en lugar del terracota. El dueño confirmó la tinta verde, el terracota solo
+ * para errores y el verde también en la hoja de arte y las campañas.
+ */
+@layer ref, rol, registro, comp;
+
+/* ---------------------------------------------------------------- ref */
+@layer ref {
+  :root {
+    /* color */
+    --ref-color-papel: #F3EDE1;
+    --ref-color-panel: #ECE4D5;
+    --ref-color-panel-2: #E7D9C4;
+    --ref-color-linea: #CFC6B4;
+    --ref-color-tinta: #20302A;
+    --ref-color-tenue: #5E574D;
+    --ref-color-verde: #1F6F4A;
+    --ref-color-terracota: #A4482A;
+    /* hoja clara: la superficie de la tarjeta, un paso más clara que el papel */
+    --ref-color-hoja: #F8F4EC;
+    /* tinta al 10 %: el filete de la tarjeta, que se funde con la sombra en vez de cortarla */
+    --ref-color-tinta-10: rgba(32, 48, 42, 0.1);
+
+    /* tipografía: familias, pesos, tamaños, interlineados y tracking */
+    --ref-fuente-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --ref-fuente-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --ref-fuente-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --ref-peso-400: 400;
+    --ref-peso-500: 500;
+    --ref-peso-600: 600;
+    --ref-tamano-11-5: 11.5px;
+    --ref-tamano-13-5: 13.5px;
+    --ref-tamano-16: 16px;
+    --ref-tamano-18: 18px;
+    --ref-tamano-15: 15px;
+    --ref-tamano-25: 25px;
+    --ref-tamano-30: 30px;
+    --ref-tamano-38: 38px;
+    --ref-tamano-42: 42px;
+    --ref-tamano-palabra: 15.5cqw;
+    --ref-interlineado-1-02: 1.02;
+    --ref-interlineado-1-15: 1.15;
+    --ref-interlineado-1-3: 1.3;
+    --ref-interlineado-1-5: 1.5;
+    --ref-interlineado-1-6: 1.6;
+    --ref-tracking-menos-15: -0.015em;
+    --ref-tracking-menos-5: -0.005em;
+    --ref-tracking-0: 0em;
+    --ref-tracking-100: 0.1em;
+
+    /* espacio: cuadrícula de 4 px, más el 18 px del botón de la hoja de arte */
+    --ref-espacio-0: 0px;
+    --ref-espacio-4: 4px;
+    --ref-espacio-8: 8px;
+    --ref-espacio-12: 12px;
+    --ref-espacio-16: 16px;
+    --ref-espacio-18: 18px;
+    --ref-espacio-20: 20px;
+    --ref-espacio-24: 24px;
+    --ref-espacio-32: 32px;
+    --ref-espacio-40: 40px;
+    --ref-espacio-64: 64px;
+
+    /* tamaños de control */
+    --ref-control-40: 40px;
+    --ref-control-46: 46px;
+    --ref-control-52: 52px;
+    --ref-control-26: 26px;
+
+    /* forma */
+    --ref-radio-0: 0px;
+    --ref-radio-12: 12px;
+    --ref-radio-24: 24px;
+    --ref-radio-pleno: 999px;
+    --ref-borde-1: 1px;
+    --ref-borde-2: 2px;
+
+    /* elevación: la hoja se separa del escritorio con un contacto corto y una caída larga */
+    --ref-sombra-hoja: 0 1px 2px rgba(32, 48, 42, 0.08), 0 16px 34px -18px rgba(32, 48, 42, 0.38);
+
+    /* movimiento */
+    --ref-duracion-0: 0ms;
+    --ref-duracion-120: 120ms;
+    --ref-duracion-260: 260ms;
+    --ref-curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+    --ref-desplazamiento-5: 5px;
+    --ref-escala-100: 1;
+    --ref-escala-98: 0.98;
+    --ref-separacion-foco-3: 3px;
+
+    /* medida de lectura */
+    --ref-medida-68: 68ch;
+    --ref-medida-62: 62ch;
+  }
+}
+
+/* ---------------------------------------------------------------- rol */
+@layer rol {
+  :root {
+    /* fondo */
+    --rol-fondo-base: var(--ref-color-papel);
+    --rol-fondo-suave: var(--ref-color-panel);
+    --rol-fondo-campo: var(--ref-color-papel);
+    --rol-fondo-fuerte: var(--ref-color-tinta);
+    --rol-fondo-marca: var(--ref-color-verde);
+    --rol-fondo-error: var(--ref-color-terracota);
+    --rol-fondo-hoja: var(--ref-color-hoja);
+    /* cabecera clara: la franja de la tarjeta; tinta y verde de fondo son del botón primario (SPI-5) */
+    --rol-fondo-cabecera: var(--ref-color-panel-2);
+
+    /* contenido */
+    --rol-contenido-base: var(--ref-color-tinta);
+    --rol-contenido-suave: var(--ref-color-tenue);
+    --rol-contenido-marca: var(--ref-color-verde);
+    --rol-contenido-error: var(--ref-color-terracota);
+    --rol-contenido-deshabilitado: var(--ref-color-tenue);
+    --rol-contenido-sobre-fuerte: var(--ref-color-papel);
+    --rol-contenido-sobre-fuerte-suave: var(--ref-color-panel-2);
+    --rol-contenido-sobre-marca: var(--ref-color-papel);
+    --rol-contenido-sobre-error: var(--ref-color-papel);
+
+    /* borde */
+    --rol-borde-suave: var(--ref-color-linea);
+    --rol-borde-fuerte: var(--ref-color-tinta);
+    --rol-borde-marca: var(--ref-color-verde);
+    --rol-borde-foco: var(--ref-color-verde);
+    --rol-borde-error: var(--ref-color-terracota);
+    --rol-borde-deshabilitado: var(--ref-color-tenue);
+    --rol-borde-hoja: var(--ref-color-tinta-10);
+
+    /* tipografía: un compuesto por intención, con todas sus propiedades */
+    --rol-tipo-palabra-familia: var(--ref-fuente-serif);
+    --rol-tipo-palabra-estilo: italic;
+    --rol-tipo-palabra-peso: var(--ref-peso-400);
+    --rol-tipo-palabra-tamano: var(--ref-tamano-palabra);
+    --rol-tipo-palabra-interlineado: var(--ref-interlineado-1-02);
+    --rol-tipo-palabra-tracking: var(--ref-tracking-menos-15);
+
+    --rol-tipo-display-1-familia: var(--ref-fuente-serif);
+    --rol-tipo-display-1-estilo: italic;
+    --rol-tipo-display-1-peso: var(--ref-peso-400);
+    --rol-tipo-display-1-tamano: var(--ref-tamano-38);
+    --rol-tipo-display-1-interlineado: var(--ref-interlineado-1-02);
+    --rol-tipo-display-1-tracking: var(--ref-tracking-menos-15);
+
+    --rol-tipo-display-2-familia: var(--ref-fuente-serif);
+    --rol-tipo-display-2-estilo: italic;
+    --rol-tipo-display-2-peso: var(--ref-peso-400);
+    --rol-tipo-display-2-tamano: var(--ref-tamano-30);
+    --rol-tipo-display-2-interlineado: var(--ref-interlineado-1-02);
+    --rol-tipo-display-2-tracking: var(--ref-tracking-menos-15);
+
+    --rol-tipo-titulo-familia: var(--ref-fuente-serif);
+    --rol-tipo-titulo-estilo: normal;
+    --rol-tipo-titulo-peso: var(--ref-peso-400);
+    --rol-tipo-titulo-tamano: var(--ref-tamano-25);
+    --rol-tipo-titulo-interlineado: var(--ref-interlineado-1-15);
+    --rol-tipo-titulo-tracking: var(--ref-tracking-menos-5);
+
+    --rol-tipo-cuerpo-familia: var(--ref-fuente-sans);
+    --rol-tipo-cuerpo-estilo: normal;
+    --rol-tipo-cuerpo-peso: var(--ref-peso-400);
+    --rol-tipo-cuerpo-tamano: var(--ref-tamano-16);
+    --rol-tipo-cuerpo-interlineado: var(--ref-interlineado-1-5);
+    --rol-tipo-cuerpo-tracking: var(--ref-tracking-0);
+
+    --rol-tipo-cuerpo-menor-familia: var(--ref-fuente-sans);
+    --rol-tipo-cuerpo-menor-estilo: normal;
+    --rol-tipo-cuerpo-menor-peso: var(--ref-peso-400);
+    --rol-tipo-cuerpo-menor-tamano: var(--ref-tamano-13-5);
+    --rol-tipo-cuerpo-menor-interlineado: var(--ref-interlineado-1-5);
+    --rol-tipo-cuerpo-menor-tracking: var(--ref-tracking-0);
+
+    --rol-tipo-rotulo-familia: var(--ref-fuente-mono);
+    --rol-tipo-rotulo-estilo: normal;
+    --rol-tipo-rotulo-peso: var(--ref-peso-500);
+    --rol-tipo-rotulo-tamano: var(--ref-tamano-11-5);
+    --rol-tipo-rotulo-interlineado: var(--ref-interlineado-1-3);
+    --rol-tipo-rotulo-tracking: var(--ref-tracking-100);
+    --rol-tipo-rotulo-mayusculas: uppercase;
+
+    --rol-tipo-boton-familia: var(--ref-fuente-mono);
+    --rol-tipo-boton-estilo: normal;
+    --rol-tipo-boton-peso: var(--ref-peso-600);
+    --rol-tipo-boton-tamano: var(--ref-tamano-16);
+    --rol-tipo-boton-interlineado: var(--ref-interlineado-1-3);
+    --rol-tipo-boton-tracking: var(--ref-tracking-0);
+
+    --rol-tipo-boton-segmento-familia: var(--ref-fuente-sans);
+    --rol-tipo-boton-segmento-estilo: normal;
+    --rol-tipo-boton-segmento-peso: var(--ref-peso-600);
+    --rol-tipo-boton-segmento-tamano: var(--ref-tamano-15);
+    --rol-tipo-boton-segmento-interlineado: var(--ref-interlineado-1-3);
+    --rol-tipo-boton-segmento-tracking: var(--ref-tracking-0);
+
+    --rol-tipo-cifra-familia: var(--ref-fuente-serif);
+    --rol-tipo-cifra-estilo: italic;
+    --rol-tipo-cifra-peso: var(--ref-peso-400);
+    --rol-tipo-cifra-tamano: var(--ref-tamano-42);
+    --rol-tipo-cifra-interlineado: var(--ref-interlineado-1-02);
+    --rol-tipo-cifra-tracking: var(--ref-tracking-menos-15);
+
+    /* espacio, forma y medida */
+    --rol-espacio-xs: var(--ref-espacio-4);
+    --rol-espacio-s: var(--ref-espacio-8);
+    --rol-espacio-m: var(--ref-espacio-12);
+    --rol-espacio-l: var(--ref-espacio-20);
+    --rol-espacio-hueco: var(--ref-espacio-16);
+    --rol-espacio-ficha: var(--ref-espacio-20);
+    --rol-espacio-seccion: var(--ref-espacio-40);
+    --rol-espacio-margen: var(--ref-espacio-20);
+    --rol-espacio-boton-x: var(--ref-espacio-18);
+    --rol-control-alto: var(--ref-control-52);
+    --rol-control-compacto: var(--ref-control-40);
+    --rol-icono-tamano: var(--ref-espacio-20);
+    --rol-forma-radio: var(--ref-radio-0);
+    --rol-forma-radio-control: var(--ref-radio-12);
+    --rol-forma-radio-tarjeta: var(--ref-radio-24);
+    --rol-forma-radio-pleno: var(--ref-radio-pleno);
+    --rol-forma-filete: var(--ref-borde-1);
+    --rol-forma-filete-activo: var(--ref-borde-2);
+    --rol-texto-medida: var(--ref-medida-62);
+    --rol-cifras: normal;
+
+    /* elevación: una sola sombra, la de la hoja; nada más del sistema proyecta sombra */
+    --rol-elevacion-hoja: var(--ref-sombra-hoja);
+
+    /* movimiento: 260 ms suave; la flecha del botón se desliza */
+    --rol-mov-duracion: var(--ref-duracion-260);
+    --rol-mov-curva: var(--ref-curva-suave);
+    --rol-mov-flecha: var(--ref-desplazamiento-5);
+    /* presión: el control se encoge 2 % al tocarlo, como respuesta inmediata al dedo */
+    --rol-mov-presion: var(--ref-escala-98);
+    --rol-mov-presion-duracion: var(--ref-duracion-120);
+  }
+}
+
+/*
+ * Registros. Cada uno redefine solo densidad, medida, cifras y velocidad; el color y la
+ * forma son los mismos en los tres. editorial/persuade y editorial/read son dos modos del
+ * mismo registro; institucional siempre lee; operativo opera.
+ * La base (sin atributo) es editorial/persuade, la densidad de la hoja de arte.
+ * Los valores de institucional y operativo son propuesta pendiente: el dueño todavía no los
+ * ha visto aplicados.
+ */
+@layer registro {
+  [data-registro="editorial"][data-modo="read"] {
+    --rol-tipo-cuerpo-tamano: var(--ref-tamano-18);
+    --rol-tipo-cuerpo-interlineado: var(--ref-interlineado-1-6);
+    --rol-texto-medida: var(--ref-medida-68);
+    --rol-espacio-seccion: var(--ref-espacio-64);
+  }
+
+  [data-registro="institucional"] {
+    --rol-tipo-cuerpo-interlineado: var(--ref-interlineado-1-5);
+    --rol-texto-medida: var(--ref-medida-68);
+    --rol-espacio-seccion: var(--ref-espacio-32);
+    --rol-cifras: tabular-nums;
+  }
+
+  [data-registro="operativo"] {
+    --rol-control-alto: var(--ref-control-46);
+    --rol-control-compacto: var(--ref-control-46);
+    --rol-espacio-hueco: var(--ref-espacio-8);
+    --rol-espacio-ficha: var(--ref-espacio-12);
+    --rol-espacio-seccion: var(--ref-espacio-24);
+    --rol-espacio-margen: var(--ref-espacio-12);
+    --rol-espacio-boton-x: var(--ref-espacio-12);
+    --rol-tipo-cuerpo-tamano: var(--ref-tamano-13-5);
+    --rol-tipo-cuerpo-interlineado: var(--ref-interlineado-1-3);
+    --rol-mov-duracion: var(--ref-duracion-120);
+    --rol-mov-flecha: var(--ref-espacio-0);
+    --rol-cifras: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --rol-mov-duracion: var(--ref-duracion-0);
+      --rol-mov-flecha: var(--ref-espacio-0);
+      --rol-mov-presion: var(--ref-escala-100);
+      --rol-mov-presion-duracion: var(--ref-duracion-0);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- comp */
+@layer comp {
+  :root {
+    /* botón: variantes y estados reales */
+    --comp-boton-primario-fondo: var(--rol-fondo-fuerte);
+    --comp-boton-primario-fondo-encima: var(--rol-fondo-marca);
+    --comp-boton-primario-texto: var(--rol-contenido-sobre-fuerte);
+    --comp-boton-secundario-borde: var(--rol-borde-fuerte);
+    --comp-boton-secundario-fondo-encima: var(--rol-fondo-fuerte);
+    --comp-boton-secundario-texto-encima: var(--rol-contenido-sobre-fuerte);
+    --comp-boton-texto-subrayado: var(--rol-borde-marca);
+    --comp-boton-radio: var(--rol-forma-radio-control);
+    --comp-boton-primario-fondo-presionado: var(--rol-fondo-marca);
+    --comp-boton-texto-presionado: var(--rol-contenido-marca);
+
+    /* segmento: el secundario y el destructivo comparten una caja de dos mitades */
+    --comp-boton-segmento-fondo: var(--rol-fondo-hoja);
+    --comp-boton-segmento-borde: var(--rol-borde-fuerte);
+    --comp-boton-segmento-texto: var(--rol-contenido-base);
+    --comp-boton-segmento-fondo-presionado: var(--rol-fondo-suave);
+    --comp-boton-destructivo-texto: var(--rol-contenido-error);
+
+    /* desactivado: panel sin borde y texto tenue; WCAG no exige contraste a lo inactivo */
+    --comp-boton-desactivado-fondo: var(--rol-fondo-suave);
+    --comp-boton-desactivado-texto: var(--rol-contenido-deshabilitado);
+
+    /* tarjeta: franja clara arriba, hoja clara en medio, pie en panel con las acciones.
+       La franja nunca toma el fondo del primario: foundations.check.json exige 3:1 entre ambos. */
+    --comp-tarjeta-fondo: var(--rol-fondo-hoja);
+    --comp-tarjeta-borde: var(--rol-borde-hoja);
+    --comp-tarjeta-radio: var(--rol-forma-radio-tarjeta);
+    --comp-tarjeta-sombra: var(--rol-elevacion-hoja);
+    --comp-tarjeta-franja-fondo: var(--rol-fondo-cabecera);
+    --comp-tarjeta-franja-texto: var(--rol-contenido-base);
+    --comp-tarjeta-franja-texto-suave: var(--rol-contenido-suave);
+    --comp-tarjeta-franja-numero: var(--rol-contenido-base);
+    --comp-tarjeta-pie-fondo: var(--rol-fondo-suave);
+    --comp-tarjeta-pie-borde: var(--rol-borde-suave);
+
+    /* anillo de foco: caso especial, el mismo en todo control */
+    --comp-foco-color: var(--rol-borde-foco);
+    --comp-foco-grosor: var(--ref-borde-2);
+    --comp-foco-separacion: var(--ref-separacion-foco-3);
+
+    /* sello P de la navegación */
+    --comp-sello-tamano: var(--ref-control-26);
+    --comp-sello-borde: var(--rol-borde-marca);
+
+    /* campo de una línea: el borde fuerte de abajo lo identifica como control */
+    --comp-campo-borde: var(--rol-borde-fuerte);
+  }
+}

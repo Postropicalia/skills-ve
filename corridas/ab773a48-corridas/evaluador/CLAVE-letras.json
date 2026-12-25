@@ -1,0 +1,14 @@
+{
+ "anticipo-con-iva-incluido/A": "web",
+ "anticipo-con-iva-incluido/B": "skill",
+ "anticipo-con-iva-incluido/C": "sin",
+ "especial-paga-a-proveedor/A": "web",
+ "especial-paga-a-proveedor/B": "skill",
+ "especial-paga-a-proveedor/C": "sin",
+ "pago-en-cripto/A": "skill",
+ "pago-en-cripto/B": "sin",
+ "pago-en-cripto/C": "web",
+ "tienda-especial-cuatro-medios/A": "web",
+ "tienda-especial-cuatro-medios/B": "sin",
+ "tienda-especial-cuatro-medios/C": "skill"
+}

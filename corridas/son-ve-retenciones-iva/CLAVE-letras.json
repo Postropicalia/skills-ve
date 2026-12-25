@@ -1,0 +1,8 @@
+{
+ "especial-paga-a-proveedor": {
+  "A": "skill",
+  "B": "web",
+  "C": "sin"
+ },
+ "metodo": "permutacion n.\u00ba sha256(caso)[0]%6 de itertools.permutations(['sin','web','skill'])"
+}

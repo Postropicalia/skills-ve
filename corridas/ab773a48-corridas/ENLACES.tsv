@@ -1,0 +1,13 @@
+caso	modo	enlaces distintos	responden 200	403	sin respuesta	no comprobado
+anticipo-con-iva-incluido	sin	3	1	0	2	0
+anticipo-con-iva-incluido	skill	10	10	0	0	0
+anticipo-con-iva-incluido	web	11	11	0	0	0
+especial-paga-a-proveedor	sin	3	1	0	2	0
+especial-paga-a-proveedor	skill	20	20	0	0	0
+especial-paga-a-proveedor	web	13	13	0	0	0
+pago-en-cripto	sin	5	4	0	1	0
+pago-en-cripto	skill	16	16	0	0	0
+pago-en-cripto	web	17	16	0	1	0
+tienda-especial-cuatro-medios	sin	3	1	0	2	0
+tienda-especial-cuatro-medios	skill	19	19	0	0	0
+tienda-especial-cuatro-medios	web	18	16	2	0	0

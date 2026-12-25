@@ -1,0 +1,8 @@
+{
+ "metodo": "permutación n°(sha256(nombre del caso)[0] mod 6) de las permutaciones lexicográficas de (sin,web,skill)",
+ "anticipo-con-iva-incluido": {
+  "A": "skill",
+  "B": "web",
+  "C": "sin"
+ }
+}

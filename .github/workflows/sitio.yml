@@ -1,0 +1,53 @@
+# Construye el sitio y lo publica en GitHub Pages al fusionar en main y cada día.
+# GitHub solo ejecuta flujos que están en .github/workflows/; este vive en sitio/.
+# Para activarlo, cópialo a .github/workflows/sitio.yml (ver sitio/README.md).
+name: sitio
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * *"   # cada día; una fila que venció ese día sale como vencida
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sitio-pages
+  cancel-in-progress: false
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # una medición sin fecha en su texto toma la de su último cambio en git
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas del sitio y de la suite
+        run: |
+          python3 -m unittest discover -s sitio/pruebas
+          python3 -m unittest discover -s ve-base/pruebas
+      - name: Construir el sitio
+        run: python3 sitio/generar.py --salida sitio/dist
+      - name: Vencimientos
+        # Un aviso, no un freno: una fila vencida debe salir en el sitio como vencida, no impedirlo.
+        run: |
+          python3 ve-base/scripts/vencidos.py ve-base/cifras.md ve-*/normas.md | tee sitio/dist/vencidos.txt || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio/dist
+  publicar:
+    # Solo las ejecuciones sobre main publican; una prueba manual construye y no toca el sitio.
+    if: github.ref == 'refs/heads/main'
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

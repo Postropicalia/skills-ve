@@ -1,0 +1,14 @@
+caso	modo	tokens	herramientas	segundos
+anticipo-con-iva-incluido	sin	56346	3	148
+tienda-especial-cuatro-medios	sin	56677	3	149
+especial-paga-a-proveedor	sin	62115	3	203
+pago-en-cripto	sin	64437	3	222
+anticipo-con-iva-incluido	skill	87818	17	209
+pago-en-cripto	skill	94091	11	280
+tienda-especial-cuatro-medios	skill	100674	21	318
+especial-paga-a-proveedor	skill	116768	29	494
+especial-paga-a-proveedor	web	106279	30	334
+tienda-especial-cuatro-medios	web	103707	30	331
+anticipo-con-iva-incluido	web	129725	30	469
+pago-en-cripto	web	162384	30	718
+evaluador	evaluador	236701	16	552

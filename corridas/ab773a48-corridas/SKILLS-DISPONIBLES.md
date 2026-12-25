@@ -1,0 +1,15 @@
+# Skills instalados
+
+Carpeta: <ruta>
+
+- **ve-base** (`ve-base/SKILL.md`): Base común de los skills ve- sobre dominios venezolanos: la ficha del caso CASO-VE.md, las reglas para combinar skills, las cifras comunes con fuente y vencimiento, el lector de la tasa oficial del BCV y el avisador de cifras vencidas. Usar cuando un caso toca a más de un skill ve-, cuando se pide "la tasa del BCV de hoy" o "¿qué cifras están vencidas?", o al escribir un skill nuevo. No resuelve un tema: eso es de cada ve-*.
+
+- **ve-cobro-divisas** (`ve-cobro-divisas/SKILL.md`): Prepara cómo cobrar en Venezuela una venta pactada en dólares: moneda, tasa oficial del día del pago, lo que entra de verdad a la cuenta por cada medio (Zelle, bolívares, efectivo, criptoactivos), comprobantes y condiciones de pago. Usar para "¿a qué tasa me lo calculas?", "te pago mitad en bolívares", "¿cuánto me entra?" o un pago mixto. El IVA es de ve-iva, la retención de ve-retenciones-iva, el IGTF de ve-igtf y la factura de ve-factura.
+
+- **ve-iva** (`ve-iva/SKILL.md`): Calcula el IVA venezolano de una venta o un servicio: separa base e impuesto, dice cuándo nace la obligación (factura, pago, entrega o anticipo), a qué tasa de cambio se convierte y en qué período se declara. Usar para "¿cuánto es de IVA?", "el precio es todo incluido", "me pagaron un anticipo", "¿eso va en diciembre o en enero?" o "si me pagan en dólares, ¿lleva IVA?". La factura es de ve-factura; la retención, de ve-retenciones-iva; el cobro, de ve-cobro-divisas.
+
+- **ve-retenciones-iva** (`ve-retenciones-iva/SKILL.md`): Calcula la retención de IVA venezolana de los dos lados: lo que un sujeto pasivo especial le retiene a su proveedor y lo que un proveedor deja de recibir. Dice si aplica, cuánto (75 % o 100 %), qué comprobante se entrega, cuándo se entera y cómo se recupera. Usar para "¿cuánto le retengo?", "a mí nadie me retiene", "me retuvieron el IVA", "¿cuándo le pago eso al SENIAT?" o "el cliente dice que es contribuyente especial". El IVA es de ve-iva; el IGTF, de ve-igtf; el cobro, de ve-cobro-divisas.
+
+- **ve-igtf** (`ve-igtf/SKILL.md`): Dice si un pago lleva IGTF en Venezuela, cuánto es y cómo se muestra: pagos en dólares en efectivo, Zelle, criptoactivos o bolívares, según si quien cobra es sujeto pasivo especial. Usar para "¿le cobro el 3 %?", "¿el IGTF lo quitaron?", "me pagan por Zelle, ¿lleva IGTF?" o "¿cómo pongo el IGTF en la factura?". El IVA es de ve-iva; la retención de IVA, de ve-retenciones-iva; la factura completa, de ve-factura.
+
+- **ve-factura** (`ve-factura/SKILL.md`): Guía qué debe decir una factura venezolana y con qué montos, sin emitirla: requisitos, operación pactada en dólares con su equivalente en bolívares y tipo de cambio, fecha y tasa que corresponden, y qué cambia con la norma que rige desde abril de 2027. Usar para "pásame la factura", "factúrame en dólares", "¿qué tasa pongo en la factura?", "me pagaron en USDT, ¿cómo facturo?" o "¿sigue sirviendo mi talonario?". El IVA es de ve-iva; el IGTF, de ve-igtf; el cobro, de ve-cobro-divisas.

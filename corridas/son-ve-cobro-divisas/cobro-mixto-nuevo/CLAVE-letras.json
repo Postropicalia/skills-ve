@@ -1,0 +1,7 @@
+{
+ "caso": "cobro-mixto-nuevo",
+ "regla": "permutación nº (sha256(nombre del caso) mod 6) de itertools.permutations(['sin','web','skill'])",
+ "A": "skill",
+ "B": "sin",
+ "C": "web"
+}
