@@ -26,6 +26,15 @@ def leer(p):
     return p.read_text(encoding="utf8")
 
 
+def medida_webp(b):
+    """(ancho, alto) de un WebP con pérdida, leído de su cabecera RIFF; sin librerías de imagen."""
+    assert b[:4] == b"RIFF" and b[8:12] == b"WEBP"
+    if b[12:16] == b"VP8X":
+        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    assert b[12:16] == b"VP8 "
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+
+
 def tabla_del_readme():
     """skill -> (skill, web, solo, total, modelo), leída con su propia expresión, aparte de fuente.py."""
     filas = {}
@@ -166,22 +175,27 @@ class RediseñoDeLibros(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp)
 
-    def test_cada_libro_trae_tres_capas_que_existen_y_son_svg_validos(self):
+    def test_cada_libro_trae_tres_capas_que_existen_y_son_del_lienzo_3_4(self):
         for skill in generar.mundos.MUNDOS:
             html = leer(self.dist / skill / "index.html")
             capas = re.findall(r'<div class="capa c(\d)"><img src="\.\./([^"]+)"', html)
             self.assertEqual([c for c, _ in capas], ["0", "1", "2"], skill)
             for _, ruta in capas:
-                raiz = ET.fromstring((self.dist / ruta).read_text(encoding="utf8"))
-                self.assertEqual(raiz.get("viewBox"), "0 0 300 400", ruta)
+                archivo = self.dist / ruta
+                if archivo.suffix == ".svg":
+                    self.assertEqual(ET.fromstring(leer(archivo)).get("viewBox"), "0 0 300 400", ruta)
+                else:
+                    ancho, alto = medida_webp(archivo.read_bytes())
+                    self.assertEqual(ancho * 4, alto * 3, ruta)
 
     def test_una_imagen_en_ilustraciones_reemplaza_su_capa_y_solo_esa(self):
         carpeta = self.tmp / "ilustraciones"
         carpeta.mkdir()
-        (carpeta / "ve-igtf-medio.png").write_bytes(b"\x89PNG\r\n\x1a\nfalso")
         anterior = generar.ILUSTRACIONES
         generar.ILUSTRACIONES = carpeta
         try:
+            generar.construir(self.tmp / "sin", HOY)
+            (carpeta / "ve-igtf-medio.png").write_bytes(b"\x89PNG\r\n\x1a\nfalso")
             generar.construir(self.tmp / "con", HOY)
         finally:
             generar.ILUSTRACIONES = anterior
@@ -191,7 +205,7 @@ class RediseñoDeLibros(unittest.TestCase):
         self.assertIn("../mundos/ve-igtf-frente.svg", html)
         self.assertEqual((self.tmp / "con/mundos/ve-igtf-medio.png").read_bytes(), (carpeta / "ve-igtf-medio.png").read_bytes())
         self.assertFalse((self.tmp / "con/mundos/ve-igtf-medio.svg").exists())
-        self.assertEqual(leer(self.tmp / "con/ve-iva/index.html"), leer(self.dist / "ve-iva/index.html"))
+        self.assertEqual(leer(self.tmp / "con/ve-iva/index.html"), leer(self.tmp / "sin/ve-iva/index.html"))
 
     def test_como_medimos_sin_markdown_crudo_ni_frase_repetida(self):
         html = leer(self.dist / "como-medimos/index.html")
